@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Goods Received Notes | MediTrack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/grn.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <div id="sidebarContainer"></div>
+
+    <div class="main-area">
+
+        <div id="navbarContainer"></div>
+
+        <main class="main-content grn-page">
+
+            <div class="page-header">
+                <div>
+                    <h4>Goods Received Notes</h4>
+                    <p>Record and manage medicines received from suppliers</p>
+                </div>
+
+                <button class="btn btn-primary" id="addGRNBtn">
+                    <i class="fa-solid fa-plus me-1"></i>
+                    Create GRN
+                </button>
+            </div>
+
+            <div class="grn-stats">
+
+                <div class="grn-stat-card">
+                    <div class="grn-stat-icon blue">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <span>Total GRNs</span>
+                        <h3 id="totalGRNs">0</h3>
+                    </div>
+                </div>
+
+                <div class="grn-stat-card">
+                    <div class="grn-stat-icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <span>Draft</span>
+                        <h3 id="pendingGRNs">0</h3>
+                    </div>
+                </div>
+
+                <div class="grn-stat-card">
+                    <div class="grn-stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span>Completed</span>
+                        <h3 id="completedGRNs">0</h3>
+                    </div>
+                </div>
+
+                <div class="grn-stat-card">
+                    <div class="grn-stat-icon red">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div>
+                        <span>Cancelled</span>
+                        <h3 id="cancelledGRNs">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grn-table-card">
+
+                <div class="grn-table-header">
+                    <div>
+                        <h5>Goods Received Records</h5>
+                        <p>View and manage supplier deliveries</p>
+                    </div>
+
+                    <button class="btn btn-light" id="refreshGRNs">
+                        <i class="fa-solid fa-rotate me-1"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="grn-filters">
+
+                    <div class="grn-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="grnSearch"
+                            placeholder="Search GRN number..."
+                        >
+                    </div>
+
+                    <select id="grnStatusFilter" class="form-select">
+                        <option value="">All Statuses</option>
+                        <option value="draft">Draft</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table grn-table">
+                        <thead>
+                            <tr>
+                                <th>GRN NUMBER</th>
+                                <th>PO NUMBER</th>
+                                <th>SUPPLIER</th>
+                                <th>BRANCH</th>
+                                <th>RECEIVED DATE</th>
+                                <th>TOTAL AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="grnsTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center py-4">
+                                    <i class="fa-solid fa-spinner fa-spin me-2"></i>
+                                    Loading GRN records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="grn-table-footer">
+                    <span id="grnCount">0 GRNs found</span>
+                </div>
+
+            </div>
+
+        </main>
+
+        <div id="footerContainer"></div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- OCR library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/grn.js"></script>
+</body>
+</html>

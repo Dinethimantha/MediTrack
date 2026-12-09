@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Branch Cashiers | MediTrack</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/branch-cashiers.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <div id="sidebarContainer"></div>
+
+        <div class="main-area">
+
+            <div id="navbarContainer"></div>
+
+            <main class="main-content">
+
+                <div class="cashiers-page">
+
+                    <div class="page-header">
+                        <div>
+                            <h4>My Branch Cashiers</h4>
+                            <p>View and monitor cashiers assigned to your branch.</p>
+                        </div>
+
+                        <div class="page-header-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+
+                    <section class="cashier-stats">
+
+                        <div class="cashier-stat-card">
+                            <div class="cashier-stat-icon total-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalCashiers">0</h3>
+                                <p>Total Cashiers</p>
+                            </div>
+                        </div>
+
+                        <div class="cashier-stat-card">
+                            <div class="cashier-stat-icon active-icon">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                            <div>
+                                <h3 id="activeCashiers">0</h3>
+                                <p>Active Cashiers</p>
+                            </div>
+                        </div>
+
+                        <div class="cashier-stat-card">
+                            <div class="cashier-stat-icon inactive-icon">
+                                <i class="fa-solid fa-user-xmark"></i>
+                            </div>
+                            <div>
+                                <h3 id="inactiveCashiers">0</h3>
+                                <p>Inactive Cashiers</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <section class="cashiers-panel">
+
+                        <div class="cashiers-panel-header">
+                            <div>
+                                <h5>Cashier Directory</h5>
+                                <p>Cashier details for your assigned branch</p>
+                            </div>
+
+                            <button type="button" class="refresh-btn" id="refreshCashiers">
+                                <i class="fa-solid fa-rotate"></i>
+                                Refresh
+                            </button>
+                        </div>
+
+                        <div class="cashier-filters">
+
+                            <div class="cashier-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input
+                                    type="text"
+                                    id="cashierSearch"
+                                    placeholder="Search by name, email or phone..."
+                                >
+                            </div>
+
+                            <select id="statusFilter" class="status-filter">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table cashier-table">
+                                <thead>
+                                    <tr>
+                                        <th>CASHIER</th>
+                                        <th>EMAIL</th>
+                                        <th>PHONE</th>
+                                        <th>ROLE</th>
+                                        <th>BRANCH</th>
+                                        <th>STATUS</th>
+                                        <th>JOINED DATE</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="cashiersTableBody">
+                                    <tr>
+                                        <td colspan="7" class="table-message">
+                                            <i class="fa-solid fa-spinner fa-spin"></i>
+                                            Loading cashiers...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="cashiers-footer">
+                            <span id="cashierResultsCount">Showing 0 cashiers</span>
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </main>
+
+            <div id="footerContainer"></div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/branch-cashiers.js"></script>
+
+</body>
+</html>

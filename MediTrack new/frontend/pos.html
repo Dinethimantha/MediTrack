@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediTrack | Point of Sale</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pos.css">
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+</head>
+
+<body class="pos-fullscreen">
+
+  <header class="pos-topbar">
+    <a class="pos-brand" href="dashboard.html" aria-label="MediTrack dashboard">
+      <img class="logo-img" src="../frontend/assets/images/logo.png" alt="logo">
+      <span>
+        <strong>Medi<span>Track</span></strong>
+        <small>Smart Pharmacy Management</small>
+      </span>
+    </a>
+
+    <div class="topbar-divider"></div>
+
+    <div class="topbar-branch">
+      <i class="fa-solid fa-store"></i>
+
+      <div id="cashierBranchContainer">
+        <span id="cashierBranchName">Loading Branch...</span>
+      </div>
+
+      <div id="adminBranchContainer" style="display:none">
+        <select id="posBranchSelect" class="form-select form-select-sm">
+          <option value="">Select Branch</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="topbar-date">
+      <i class="fa-regular fa-clock"></i>
+      <span id="posDateTime">Loading date...</span>
+    </div>
+
+    <div class="topbar-cashier">
+      <i class="fa-solid fa-circle-user"></i>
+      <span id="posCashierName">Cashier</span>
+    </div>
+
+    <button type="button" class="topbar-exit" id="exitPosBtn" title="Exit POS">
+    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    <span>Exit POS</span>
+</button>
+  </header>
+
+  <main class="pos-shell">
+
+    <section class="pos-toolbar">
+
+      
+
+      <div class="main-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input id="medicineSearchInput" type="search" class="form-control"
+          placeholder="Search medicines by name, code or barcode..." autocomplete="off">
+
+        <button type="button" id="clearMedicineSearch" class="search-clear" title="Clear search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="medicineDropdown" class="medicine-dropdown"></div>
+      </div>
+
+      <button type="button" class="search-main-btn" id="focusSearchBtn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search <small>F2</small>
+      </button>
+
+      <button type="button" class="scan-main-btn" id="focusBarcodeBtn">
+        <i class="fa-solid fa-barcode"></i>
+        <span>Scan Barcode <small>F1</small></span>
+      </button>
+
+      <div class="barcode-compact">
+        <input id="barcodeSearchInput" type="text" class="form-control"
+          placeholder="Barcode..." autocomplete="off">
+
+        <button id="barcodeSearchBtn" type="button" title="Find barcode">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <section class="pos-workspace">
+
+      <!-- Panel 1: Medicine catalogue -->
+      <section class="panel medicine-panel">
+
+        <div class="panel-heading">
+          <div>
+            <span class="panel-icon">
+              <i class="fa-solid fa-capsules"></i>
+            </span>
+
+            <div>
+              <h2>Medicines</h2>
+              <small id="medicineProductCount">Loading medicines...</small>
+            </div>
+          </div>
+
+          <select id="medicineCategoryFilter" class="form-select category-select"
+            aria-label="Filter category">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="category-hint">
+          <i class="fa-solid fa-filter"></i>
+          Browse by category or search for a medicine
+        </div>
+
+        <div id="medicineProductsGrid" class="medicine-products-grid">
+          <div class="medicine-products-loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Loading medicines...
+          </div>
+        </div>
+
+        <div class="selected-medicine" id="selectedMedicineCard">
+          <div class="selected-medicine-content">
+
+            <img src="" id="selectedMedicineImage" class="selected-medicine-image" alt="Medicine">
+
+            <div class="selected-medicine-info">
+              <h6 id="selectedMedicineName">Medicine Name</h6>
+              <p id="selectedMedicineGeneric"></p>
+
+              <div class="medicine-detail-tags">
+                <span id="selectedMedicineCode"></span>
+                <span id="selectedMedicineCategory"></span>
+                <span id="selectedMedicineStock"></span>
+              </div>
+
+              <div class="selected-medicine-price" id="selectedMedicinePrice"></div>
+            </div>
+
+            <button type="button" class="selected-add-button" id="addSelectedMedicineBtn">
+              <i class="fa-solid fa-plus"></i>
+              Add Item
+            </button>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Panel 2: Cart only -->
+      <section class="panel sale-panel cart-only-panel">
+
+        <div class="panel-heading sale-heading">
+          <div>
+            <span class="panel-icon">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </span>
+
+            <div>
+              <h2>Shopping Cart</h2>
+              <small>Review and manage selected medicines</small>
+            </div>
+          </div>
+
+          <span class="item-count" id="cartItemCount">0 Items</span>
+        </div>
+
+        <div class="cart-table-wrap">
+          <table class="table pos-table">
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Stock</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody id="posCartBody">
+              <tr>
+                <td colspan="7" class="empty-cart">
+                  <i class="fa-solid fa-basket-shopping"></i>
+                  <strong>Your cart is empty</strong>
+                  <small>Add medicines to start a sale</small>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cart-panel-bottom">
+          <div class="cart-info-card">
+            <span class="cart-info-icon">
+              <i class="fa-solid fa-circle-info"></i>
+            </span>
+
+            <div>
+              <strong>Cart information</strong>
+              <small>Update quantities or discounts directly from the cart. Customer and payment details are handled in the checkout panel.</small>
+            </div>
+          </div>
+
+          <button type="button" id="clearCartBtn" class="clear-cart-btn cart-clear-button">
+            <i class="fa-solid fa-trash-can"></i>
+            Clear Cart
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Panel 3: Customer and checkout -->
+      <section class="panel checkout-panel">
+
+        <div class="panel-heading">
+          <div>
+            <span class="panel-icon">
+              <i class="fa-solid fa-cash-register"></i>
+            </span>
+
+            <div>
+              <h2>Customer & Checkout</h2>
+              <small>Customer details and payment</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-scroll-area">
+
+          <div class="checkout-section-title">
+            <span class="checkout-section-icon">
+              <i class="fa-solid fa-user"></i>
+            </span>
+
+            <div>
+              <strong>Customer details</strong>
+              <small>Optional - walk-in customer by default</small>
+            </div>
+          </div>
+
+          <div class="customer-fields">
+
+            <div class="summary-field">
+              <label for="customerPhone">Phone number</label>
+              <input type="tel" id="customerPhone" class="form-control"
+                placeholder="Customer phone">
+            </div>
+
+            <div class="summary-field">
+              <label for="customerName">Customer name</label>
+              <input type="text" id="customerName" class="form-control"
+                value="Walk-in Customer" placeholder="Customer name">
+            </div>
+
+          </div>
+
+          <small id="customerLookupStatus" class="d-block lookup-status"></small>
+
+          <div id="customerLookupActions" class="mb-2" style="display:none">
+            <button type="button" id="registerPosCustomerBtn"
+              class="btn btn-sm btn-outline-primary w-100">
+              <i class="fa-solid fa-user-plus me-1"></i>
+              Register New Customer
+            </button>
+          </div>
+
+          <div id="posCustomerInfo" class="mb-2" style="display:none">
+            <div class="customer-found">
+
+              <div class="d-flex justify-content-between">
+                <strong>
+                  <i class="fa-solid fa-circle-check"></i>
+                  Customer Found
+                </strong>
+                <span id="posCustomerMembership"></span>
+              </div>
+
+              <div>
+                Name:
+                <span id="posCustomerDisplayName"></span>
+              </div>
+
+              <div>
+                Phone:
+                <span id="posCustomerDisplayPhone"></span>
+              </div>
+
+              <div>
+                Loyalty points:
+                <span id="posCustomerLoyaltyPoints">0</span>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="checkout-divider"></div>
+
+          <div class="checkout-section-title">
+            <span class="checkout-section-icon discount-icon">
+              <i class="fa-solid fa-tags"></i>
+            </span>
+
+            <div>
+              <strong>Discount & Order Summary</strong>
+              <small>Review total and apply eligible discounts</small>
+            </div>
+          </div>
+
+          <div class="totals-box">
+
+            <div class="summary-line">
+              <span>Items</span>
+              <strong id="summaryItemCount">0</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="summarySubtotal">LKR 0.00</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>Item discounts</span>
+              <strong id="summaryItemDiscount">LKR 0.00</strong>
+            </div>
+
+            <div class="checkout-inputs">
+
+              <div class="summary-field">
+                <label for="orderDiscountType">Discount Type</label>
+                <select id="orderDiscountType" class="form-select">
+                  <option value="0">No Discount (0%)</option>
+                  <option value="5">Standard Discount (5%)</option>
+                  <option value="10">Special Discount (10%)</option>
+                  <option value="15">Premium Discount (15%)</option>
+                  <option value="20">Maximum Discount (20%)</option>
+                  <option value="silver">Silver Loyalty (10%)</option>
+                  <option value="gold">Gold Loyalty (15%)</option>
+                  <option value="platinum">Platinum Loyalty (20%)</option>
+                  <option value="birthday">Birthday Discount (10%)</option>
+                  <option value="staff">Staff Discount (5%)</option>
+                </select>
+
+                <small id="discountStatus" class="text-muted">
+                  Select a discount type
+                </small>
+              </div>
+
+              <div class="summary-field">
+                <label for="orderDiscount">Discount Amount (LKR)</label>
+                <input type="number" id="orderDiscount" class="form-control"
+                  min="0" step="0.01" value="0" readonly>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="grand-total">
+            <span>Grand Total</span>
+            <strong id="summaryNetTotal">LKR 0.00</strong>
+          </div>
+
+          <div class="checkout-divider"></div>
+
+          <div class="checkout-section-title">
+            <span class="checkout-section-icon payment-icon">
+              <i class="fa-solid fa-credit-card"></i>
+            </span>
+
+            <div>
+              <strong>Payment details</strong>
+              <small>Select payment method and enter received amount</small>
+            </div>
+          </div>
+
+          <div class="payment-row">
+
+            <div class="summary-field">
+              <label for="paymentMethod">Payment method</label>
+              <select id="paymentMethod" class="form-select">
+                <option value="cash">Cash</option>
+                <option value="card">Card</option>
+                <option value="bank_transfer">Bank Transfer</option>
+                <option value="qr">QR Payment</option>
+              </select>
+            </div>
+
+            <div class="summary-field">
+              <label for="amountReceived">Amount received (LKR)</label>
+              <input type="number" id="amountReceived" class="form-control"
+                min="0" step="0.01" placeholder="0.00">
+            </div>
+
+          </div>
+
+          <div id="qrPaymentSection" class="qr-payment-section" style="display:none">
+            <div class="qr-payment-heading">
+              <i class="fa-solid fa-qrcode"></i>
+              Scan to Pay
+            </div>
+
+            <img src="assets/images/payment-qr.png" id="paymentQrImage"
+              alt="Merchant QR payment" onerror="this.style.display='none'">
+
+            <p>Verify the payment before completing the sale.</p>
+          </div>
+
+          <div class="balance-box">
+            <span id="balanceLabel">Change</span>
+            <strong id="balanceAmount">LKR 0.00</strong>
+          </div>
+
+          <div class="checkout-sale-actions">
+            <button type="button" id="completeSaleBtn" class="complete-sale-btn">
+              <i class="fa-solid fa-circle-check"></i>
+              Complete Sale
+              <small>F10</small>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <section class="shortcut-bar">
+
+      <div class="shortcut-title">
+        <i class="fa-solid fa-keyboard"></i>
+        Quick Shortcuts
+      </div>
+
+      <div class="shortcut-keys">
+        <span><kbd>F1</kbd> Scan</span>
+        <span><kbd>F2</kbd> Search</span>
+        <span><kbd>F3</kbd> Add item</span>
+        <span><kbd>F4</kbd> Remove last</span>
+        <span><kbd>F5</kbd> Discount</span>
+        <span><kbd>F6</kbd> Cash</span>
+        <span><kbd>F7</kbd> Card</span>
+        <span><kbd>F8</kbd> QR</span>
+        <span><kbd>F9</kbd> Print</span>
+        <span><kbd>F10</kbd> Complete</span>
+        <span><kbd>Esc</kbd> Clear search</span>
+        <span><kbd>F11</kbd> Discount</span>
+        <span><kbd>F12</kbd> Amount Received</span>
+      </div>
+
+    </section>
+
+    <footer class="pos-footer">
+      <span>
+        <i class="fa-solid fa-shield-halved"></i>
+        MediTrack &nbsp;|&nbsp; Secure. Smart. Reliable.
+      </span>
+
+      <span>POS Terminal</span>
+    </footer>
+
+  </main>
+
+  <!-- Kept for existing pos.js receipt functions -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-md">
+      <div class="modal-content border-0">
+
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="fa-solid fa-receipt me-2 text-success"></i>
+            Sale Receipt
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div id="receiptPrintArea" class="receipt-content"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Close
+          </button>
+
+          <button type="button" class="btn btn-success" id="modalPrintReceiptBtn">
+            <i class="fa-solid fa-print me-2"></i>
+            Print Receipt
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+  <script src="assets/js/pos.js"></script>
+  <script src="assets/js/pos-customer.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | MediTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/reports.css">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+</head>
+<body>
+
+<div class="app-layout">
+
+    <div id="sidebarContainer"></div>
+
+    <div class="main-area">
+
+        <div id="navbarContainer"></div>
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <h2 id="pageTitle">Reports</h2>
+                    <p id="pageSubtitle">View pharmacy financial and inventory reports</p>
+                </div>
+
+                <button class="primary-btn" id="exportReportBtn">
+                    <i class="fa-solid fa-file-export"></i>
+                    Export Report
+                </button>
+            </div>
+
+            <section class="report-filter-card">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-3 col-md-6">
+                        <label for="reportType" class="form-label">Report Type</label>
+                        <select id="reportType" class="form-select">
+                            <optgroup label="Sales Reports">
+                                <option value="sales">Sales Report</option>
+                                <option value="daily">Daily Sales Report</option>
+                                <option value="monthly">Monthly Sales Report</option>
+                                <option value="payment-methods">Payment Method Report</option>
+                                <option value="loyalty-customer-income">Loyalty Customer Income Report</option>
+                            </optgroup>
+
+                            <optgroup label="Financial Reports">
+                                <option value="purchases">Purchase Report</option>
+                                <option value="profit">Profit Report</option>
+                                <option value="expenses">Expenses Report</option>
+                                <option value="branches">Branch Financial Report</option>
+                            </optgroup>
+
+                            <optgroup label="Inventory Reports">
+                                <option value="fast-moving-items">Fast Moving Items Report</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label for="startDate" class="form-label">Start Date</label>
+                        <input type="date" id="startDate" class="form-control">
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label for="endDate" class="form-label">End Date</label>
+                        <input type="date" id="endDate" class="form-control">
+                    </div>
+
+                    <div class="col-lg-3 col-md-6" id="branchFilterContainer">
+                        <label for="branchFilter" class="form-label">Branch</label>
+                        <select id="branchFilter" class="form-select">
+                            <option value="">All Branches</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-12">
+                        <button class="primary-btn w-100" id="generateReportBtn">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Generate
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="report-summary-section">
+                <div class="section-heading">
+                    <h5>Report Summary</h5>
+                    <span id="reportPeriod">Select filters and generate a report</span>
+                </div>
+
+                <div class="row g-3" id="reportSummaryCards">
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="report-summary-card">
+                            <div class="report-card-icon sales-icon">
+                                <i class="fa-solid fa-money-bill-trend-up"></i>
+                            </div>
+                            <div>
+                                <span>Total Sales</span>
+                                <h3 id="totalSalesValue">Rs. 0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="report-summary-card">
+                            <div class="report-card-icon collection-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div>
+                                <span>Total Collected</span>
+                                <h3 id="totalCollectedValue">Rs. 0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="report-summary-card">
+                            <div class="report-card-icon invoice-icon">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <div>
+                                <span>Total Invoices</span>
+                                <h3 id="totalInvoicesValue">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="report-summary-card">
+                            <div class="report-card-icon refund-icon">
+                                <i class="fa-solid fa-arrow-rotate-left"></i>
+                            </div>
+                            <div>
+                                <span>Total Refunds</span>
+                                <h3 id="totalRefundsValue">Rs. 0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="report-content-grid">
+
+                <div class="white-card report-chart-card">
+                    <div class="card-heading">
+                        <div>
+                            <h5>Report Analysis</h5>
+                            <p>Visual overview of the selected report</p>
+                        </div>
+                    </div>
+
+                    <div class="report-chart-container">
+                        <canvas id="reportChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="white-card report-details-card">
+                    <div class="card-heading">
+                        <div>
+                            <h5>Financial Details</h5>
+                            <p>Detailed report calculations</p>
+                        </div>
+                    </div>
+
+                    <div id="financialDetails">
+                        <div class="report-empty">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <p>Generate a report to view financial details.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="white-card report-table-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h5 id="reportTableTitle">Report Records</h5>
+                        <p id="reportTableSubtitle">Detailed transaction information</p>
+                    </div>
+
+                    <span class="report-record-count" id="reportRecordCount">0 Records</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle report-table">
+                        <thead id="reportTableHead">
+                            <tr>
+                                <th>Information</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTableBody">
+                            <tr>
+                                <td class="text-center py-5">
+                                    Generate a report to view records.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+        <div id="footerContainer"></div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/reports.js"></script>
+
+</body>
+</html>

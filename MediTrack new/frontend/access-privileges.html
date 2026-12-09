@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Privileges | MediTrack</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/access-privileges.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <div id="sidebarContainer"></div>
+
+        <div class="main-area">
+            <div class="main-content">
+
+                <div id="navbarContainer"></div>
+
+                <main class="access-page">
+
+                    <div class="page-intro">
+                        <div>
+                            <h3>Access Privileges</h3>
+                            <p>Manage individual user permissions and system access.</p>
+                        </div>
+
+                        <button class="btn btn-outline-secondary" id="refreshBtn">
+                            <i class="fa-solid fa-rotate me-2"></i>Refresh
+                        </button>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-4">
+                            <div class="access-card user-selection-card">
+                                <div class="card-heading">
+                                    <div class="heading-icon">
+                                        <i class="fa-solid fa-user-gear"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Select User</h5>
+                                        <p>Choose a user to manage access</p>
+                                    </div>
+                                </div>
+
+                                <label for="userSelect" class="form-label">System User Search</label>
+
+                                <div class="user-search-box mt-3">
+
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-magnifying-glass"></i>
+                                        </span>
+
+                                        <input type="text" class="form-control" id="userSearchInput"
+                                            placeholder="Search by name or email..." autocomplete="off">
+                                    </div>
+                                </div>
+
+                                <select class="form-select" id="userSelect">
+                                    <option value="">Loading users...</option>
+                                </select>
+
+
+
+                                <div id="selectedUserInfo" class="selected-user-info">
+                                    <div class="empty-user">
+                                        <i class="fa-solid fa-users"></i>
+                                        <p>Select a user to view their details.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="access-card permission-guide">
+                                <h6><i class="fa-solid fa-circle-info me-2"></i>Permission Guide</h6>
+
+                                <div class="guide-item">
+                                    <span class="guide-dot view-dot"></span>
+                                    <div>
+                                        <strong>View</strong>
+                                        <small>Access and view page information</small>
+                                    </div>
+                                </div>
+
+                                <div class="guide-item">
+                                    <span class="guide-dot add-dot"></span>
+                                    <div>
+                                        <strong>Add</strong>
+                                        <small>Create new records</small>
+                                    </div>
+                                </div>
+
+                                <div class="guide-item">
+                                    <span class="guide-dot edit-dot"></span>
+                                    <div>
+                                        <strong>Edit</strong>
+                                        <small>Update existing records</small>
+                                    </div>
+                                </div>
+
+                                <div class="guide-item">
+                                    <span class="guide-dot delete-dot"></span>
+                                    <div>
+                                        <strong>Delete</strong>
+                                        <small>Delete or deactivate records</small>
+                                    </div>
+                                </div>
+
+                                <div class="guide-item">
+                                    <span class="guide-dot print-dot"></span>
+                                    <div>
+                                        <strong>Print</strong>
+                                        <small>Print documents and reports</small>
+                                    </div>
+                                </div>
+
+                                <div class="guide-item">
+                                    <span class="guide-dot others-dot"></span>
+                                    <div>
+                                        <strong>Others</strong>
+                                        <small>Other page-specific operations</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div class="access-card permissions-card">
+
+                                <div class="permissions-header">
+                                    <div>
+                                        <h5>Page Permissions</h5>
+                                        <p>Choose which pages and actions this user can access.</p>
+                                    </div>
+
+                                    <span class="permission-count" id="permissionCount">0 permissions enabled</span>
+                                </div>
+
+                                <div id="permissionContent">
+                                    <div class="permission-empty">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                        <h6>No User Selected</h6>
+                                        <p>Select a user to manage their permissions.</p>
+                                    </div>
+                                </div>
+
+                                <div class="permission-actions" id="permissionActions" style="display:none;">
+                                    <button type="button" class="btn btn-light" id="resetPermissionsBtn">
+                                        <i class="fa-solid fa-rotate-left me-2"></i>Reset All
+                                    </button>
+
+                                    <button type="button" class="btn btn-primary" id="savePermissionsBtn">
+                                        <i class="fa-solid fa-floppy-disk me-2"></i>Save Permissions
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </main>
+
+                <div id="footerContainer"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/access-privileges.js"></script>
+
+</body>
+
+</html>

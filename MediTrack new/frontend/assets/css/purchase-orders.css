@@ -1,0 +1,624 @@
+
+.purchase-orders-page {
+    width: 100%;
+}
+
+/* Page Header */
+
+.purchase-orders-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.purchase-orders-page .page-header h4 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.purchase-orders-page .page-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.purchase-orders-page .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.purchase-orders-page .btn-primary:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+/* Purchase Statistics */
+
+.purchase-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.purchase-stat-card {
+    background: var(--white);
+    border: 2px solid #3ab6a2;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.purchase-stat-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.purchase-stat-icon.total {
+    background: #EAF0F8;
+    color: #315B89;
+}
+
+.purchase-stat-icon.pending {
+    background: #FFF5E5;
+    color: #D99525;
+}
+
+.purchase-stat-icon.approved {
+    background: #E5F8F5;
+    color: #16A895;
+}
+
+.purchase-stat-icon.received {
+    background: #EAF0FF;
+    color: #5275D8;
+}
+
+.purchase-stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.purchase-stat-card h3 {
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Main Content */
+
+.purchase-content-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Toolbar */
+
+.purchase-toolbar {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.purchase-search {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+}
+
+.purchase-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.purchase-search input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0 12px 0 36px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.purchase-search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.08);
+}
+
+.purchase-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.purchase-filters select {
+    height: 40px;
+    min-width: 155px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.purchase-filters .btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+/* Purchase Orders Table */
+
+.purchase-table {
+    margin: 0;
+    min-width: 1050px;
+}
+
+.purchase-table thead th {
+    background: #F8FAFC;
+    color: #8493A4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 15px 17px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.purchase-table tbody td {
+    padding: 16px 17px;
+    color: var(--text);
+    font-size: 11px;
+    vertical-align: middle;
+    border-bottom: 1px solid #F0F3F6;
+}
+
+.purchase-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.purchase-table-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Purchase Order Modal */
+
+#purchaseOrderModal .modal-dialog {
+    max-height: calc(100vh - 40px);
+}
+
+#purchaseOrderModal .modal-content {
+    height: 100%;
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+#purchaseOrderModal .modal-header {
+    flex-shrink: 0;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f4;
+    background: #ffffff;
+}
+
+#purchaseOrderModal .modal-title {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+#purchaseOrderModal #purchaseOrderForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#purchaseOrderModal .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    overscroll-behavior: contain;
+}
+
+#purchaseOrderModal .modal-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+#purchaseOrderModal .modal-body::-webkit-scrollbar-track {
+    background: #f1f4f7;
+    border-radius: 10px;
+}
+
+#purchaseOrderModal .modal-body::-webkit-scrollbar-thumb {
+    background: #c5ced8;
+    border-radius: 10px;
+}
+
+#purchaseOrderModal .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #9eacba;
+}
+
+#purchaseOrderModal .modal-footer {
+    flex-shrink: 0;
+    padding: 16px 24px;
+    border-top: 1px solid #edf0f4;
+    background: #ffffff;
+}
+
+#purchaseOrderModal .form-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#purchaseOrderModal .form-control,
+#purchaseOrderModal .form-select {
+    min-height: 42px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#purchaseOrderModal .form-control:focus,
+#purchaseOrderModal .form-select:focus {
+    border-color: #16B8A6;
+    box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.10);
+}
+
+/* Order Items Table */
+
+#purchaseOrderModal .table {
+    margin-bottom: 0;
+}
+
+#purchaseOrderModal .table th {
+    background: #F8FAFC;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 13px 12px;
+}
+
+#purchaseOrderModal .table td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+#purchaseOrderModal .table-bordered {
+    border-color: #e5eaf0;
+}
+
+/* Keep the order items table inside the main modal scroll */
+
+#purchaseOrderModal .modal-body > .table-responsive {
+    
+    max-height: none;
+    overflow: visible;
+}
+
+#purchaseOrderModal .modal-body > .table-responsive table {
+    min-width: 700px;
+}
+
+/* Medicine Search */
+
+.po-medicine-search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.po-medicine-search {
+    width: 100%;
+    min-width: 190px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 13px;
+    color: #142B46;
+    outline: none;
+}
+
+.po-medicine-search::placeholder {
+    color: #9aa7b5;
+    font-size: 12px;
+}
+
+.po-medicine-search:focus {
+    border-color: #16B8A6;
+    box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.12);
+}
+
+/* Medicine Search Dropdown */
+
+.po-medicine-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    min-width: 230px;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(20, 43, 70, 0.14);
+    z-index: 1070;
+}
+
+.po-medicine-dropdown.show {
+    display: block;
+}
+
+.po-medicine-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-bottom: 1px solid #f0f2f5;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.po-medicine-option:last-child {
+    border-bottom: none;
+}
+
+.po-medicine-option:hover {
+    background: #eefaf8;
+}
+
+.po-medicine-option-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.po-medicine-option-info strong {
+    color: #142B46;
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.po-medicine-option-info small {
+    color: #8493A4;
+    font-size: 11px;
+}
+
+.po-medicine-option > i {
+    color: #16B8A6;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.po-medicine-no-results {
+    padding: 18px 12px;
+    color: #8493A4;
+    text-align: center;
+    font-size: 13px;
+}
+
+.po-medicine-dropdown::-webkit-scrollbar {
+    width: 5px;
+}
+
+.po-medicine-dropdown::-webkit-scrollbar-thumb {
+    background: #cbd5df;
+    border-radius: 10px;
+}
+
+/* Medicine Search Stacking */
+
+#purchaseOrderItemsBody td {
+    position: relative;
+}
+
+.po-medicine-search-wrapper:focus-within {
+    z-index: 1071;
+}
+
+.po-medicine-search-wrapper:focus-within .po-medicine-dropdown {
+    z-index: 1072;
+}
+
+/* Order Item Inputs */
+
+.po-quantity,
+.po-unit-cost {
+    min-width: 90px;
+}
+
+.po-item-total {
+    color: var(--primary);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.po-remove-item {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+}
+
+/* Grand Total */
+
+#purchaseOrderGrandTotal {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+/* Searchable Purchase Order Dropdowns */
+
+#purchaseOrderModal .choices {
+    margin-bottom: 0;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+}
+
+#purchaseOrderModal .choices__inner {
+    min-height: 43px;
+    border: 1px solid #dee2e6;
+    border-radius: 7px;
+    background-color: #ffffff;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+#purchaseOrderModal .choices__inner:focus {
+    border-color: #16B8A6;
+}
+
+#purchaseOrderModal .choices__list--dropdown {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-top: 4px;
+    box-shadow: 0 8px 20px rgba(20, 43, 70, 0.10);
+    z-index: 1060;
+}
+
+#purchaseOrderModal .choices__input {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 10px;
+}
+
+#purchaseOrderModal .choices__list--dropdown .choices__item {
+    font-size: 13px;
+    padding: 10px 12px;
+}
+
+#purchaseOrderModal .choices__list--dropdown
+.choices__item--selectable.is-highlighted {
+    background-color: #e8f8f5;
+    color: #142B46;
+}
+
+#purchaseOrderModal .choices[data-type*="select-one"]::after {
+    border-color: #142B46 transparent transparent;
+}
+
+#purchaseOrderModal .choices.is-disabled .choices__inner {
+    background-color: #f1f3f5;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .purchase-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .purchase-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .purchase-search {
+        width: 100%;
+    }
+
+    .po-medicine-dropdown {
+        max-height: 200px;
+    }
+
+    .po-medicine-option {
+        padding: 12px 10px;
+    }
+
+    .po-medicine-option-info strong {
+        font-size: 12px;
+    }
+
+    #purchaseOrderModal .modal-body {
+        padding: 16px;
+    }
+
+    #purchaseOrderModal .modal-header,
+    #purchaseOrderModal .modal-footer {
+        padding: 15px 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    .purchase-orders-page .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .purchase-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .purchase-filters {
+        width: 100%;
+    }
+
+    .purchase-filters select {
+        flex: 1;
+        min-width: 0;
+    }
+}

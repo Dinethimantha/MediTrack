@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MediTrack</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <div id="sidebarContainer"></div>
+
+    <div class="main-area">
+
+        <div id="navbarContainer"></div>
+
+        <main class="main-content">
+
+            <div class="profile-page-header">
+                <div>
+                    <h4>My Profile</h4>
+                    <p>Manage your personal account information.</p>
+                </div>
+            </div>
+
+            <div class="profile-layout">
+
+                <section class="profile-card profile-overview-card">
+
+                    <div class="profile-cover">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+
+                    <div class="profile-overview-content">
+                        <h5 id="overviewName">Loading...</h5>
+                        <p id="overviewEmail">Loading...</p>
+
+                        <span class="profile-role-badge" id="overviewRole">
+                            <i class="fa-solid fa-user-tag"></i>
+                            Cashier
+                        </span>
+
+                        <div class="profile-overview-divider"></div>
+
+                        <div class="profile-info-item">
+                            <i class="fa-solid fa-warehouse"></i>
+                            <div>
+                                <small>Assigned Branch</small>
+                                <strong id="overviewBranch">Loading...</strong>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <small>Phone Number</small>
+                                <strong id="overviewPhone">Not provided</strong>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <div>
+                                <small>Account Created</small>
+                                <strong id="overviewCreated">N/A</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <div class="profile-content">
+
+                    <section class="profile-card">
+
+                        <div class="profile-section-header">
+                            <div>
+                                <h5>Personal Information</h5>
+                                <p>Update your personal details below.</p>
+                            </div>
+
+                            <span class="profile-section-icon">
+                                <i class="fa-solid fa-user-pen"></i>
+                            </span>
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="profile-form-grid">
+
+                                <div class="profile-form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" required maxlength="100">
+                                </div>
+
+                                <div class="profile-form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" readonly>
+                                    <small>Email address cannot be changed here.</small>
+                                </div>
+
+                                <div class="profile-form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" maxlength="20" placeholder="Enter phone number">
+                                </div>
+
+                                <div class="profile-form-group">
+                                    <label for="role">Account Role</label>
+                                    <input type="text" id="role" readonly>
+                                </div>
+
+                            </div>
+
+                            <div class="profile-form-actions">
+                                <button type="submit" class="profile-save-btn" id="saveProfileBtn">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Save Changes
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <section class="profile-card password-card">
+
+                        <div class="profile-section-header">
+                            <div>
+                                <h5>Change Password</h5>
+                                <p>Update your account password securely.</p>
+                            </div>
+
+                            <span class="profile-section-icon">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                        </div>
+
+                        <form id="passwordForm">
+
+                            <div class="profile-form-grid">
+
+                                <div class="profile-form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" required placeholder="Enter current password">
+                                </div>
+
+                                <div class="profile-form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" required minlength="6" placeholder="Enter new password">
+                                </div>
+
+                                <div class="profile-form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" required minlength="6" placeholder="Confirm new password">
+                                </div>
+
+                            </div>
+
+                            <div class="profile-form-actions">
+                                <button type="submit" class="profile-save-btn">
+                                    <i class="fa-solid fa-key"></i>
+                                    Update Password
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <div id="footerContainer"></div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/profile.js"></script>
+
+</body>
+</html>

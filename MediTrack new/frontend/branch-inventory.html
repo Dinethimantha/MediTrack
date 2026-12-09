@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Inventory | MediTrack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js@11.1.0/public/assets/styles/choices.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/branch-inventory.css">
+</head>
+
+<body>
+
+    <div id="sidebarContainer"></div>
+
+    <div class="main-area">
+
+        <div id="navbarContainer"></div>
+
+        <main class="main-content">
+
+            <div class="branches-page">
+
+                <div class="page-intro">
+                    <div>
+                        <h4>Branch Inventory</h4>
+                        <p>Monitor medicine stock and expiry information across branches</p>
+                    </div>
+                </div>
+
+                <div class="inventory-branch-filter">
+                    <div>
+                        <label for="dashboardBranchSelect">Select Branch</label>
+                        <select id="dashboardBranchSelect" class="form-select">
+                            <option value="">All Branches</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="inventory-summary">
+
+                    <div class="inventory-card">
+                        <div class="inventory-card-icon inventory-total-icon">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                        <div class="inventory-card-content">
+                            <span>Available Medicines</span>
+                            <h3 id="branchTotalMedicines">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="inventory-card">
+                        <div class="inventory-card-icon inventory-units-icon">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <div class="inventory-card-content">
+                            <span>Available Units</span>
+                            <h3 id="branchAvailableUnits">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="inventory-card">
+                        <div class="inventory-card-icon inventory-low-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="inventory-card-content">
+                            <span>Low Stock Medicines</span>
+                            <h3 id="branchLowStock">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="inventory-card">
+                        <div class="inventory-card-icon inventory-expiring-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="inventory-card-content">
+                            <span>Expiring Within 7 Days</span>
+                            <h3 id="branchExpiring">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="inventory-card">
+                        <div class="inventory-card-icon inventory-expired-icon">
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                        </div>
+                        <div class="inventory-card-content">
+                            <span>Expired Batches</span>
+                            <h3 id="branchExpired">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="inventory-table-card">
+
+                    <div class="inventory-table-header">
+                        <div>
+                            <h5>Available Medicine Stock</h5>
+                            <p>Current available quantity by medicine</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>MEDICINE</th>
+                                    <th>CODE</th>
+                                    <th>CATEGORY</th>
+                                    <th>AVAILABLE QTY</th>
+                                    <th>REORDER LEVEL</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="branchAvailableStockBody">
+                                <tr>
+                                    <td colspan="6" class="inventory-empty">
+                                        Loading stock details...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="inventory-table-card">
+
+                    <div class="inventory-table-header">
+                        <div>
+                            <h5>Expiring Within 7 Days</h5>
+                            <p>Medicine batches approaching expiry</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>MEDICINE</th>
+                                    <th>BRANCH</th>
+                                    <th>BATCH NO</th>
+                                    <th>QUANTITY</th>
+                                    <th>EXPIRY DATE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="branchExpiringBody">
+                                <tr>
+                                    <td colspan="5" class="inventory-empty">
+                                        Loading expiry details...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="inventory-table-card">
+
+                    <div class="inventory-table-header">
+                        <div>
+                            <h5>Expired Medicine Batches</h5>
+                            <p>Expired stock recorded in inventory</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>MEDICINE</th>
+                                    <th>BRANCH</th>
+                                    <th>BATCH NO</th>
+                                    <th>QUANTITY</th>
+                                    <th>EXPIRY DATE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="branchExpiredBody">
+                                <tr>
+                                    <td colspan="5" class="inventory-empty">
+                                        Loading expired batches...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <div id="footerContainer"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/choices.js@11.1.0/public/assets/scripts/choices.min.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/branch-stock-dashboard.js"></script>
+
+</body>
+
+</html>

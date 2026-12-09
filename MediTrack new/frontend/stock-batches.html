@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Batches | MediTrack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/stock-batches.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <div id="sidebarContainer"></div>
+
+        <div class="main-area">
+
+            <div id="navbarContainer"></div>
+
+            <main class="main-content">
+
+                <div class="stock-batches-page">
+
+                    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Stock Batches</h4>
+                            <p class="text-muted mb-0">
+                                Monitor medicine batches, available quantities and expiry dates.
+                            </p>
+                        </div>
+
+                        <button class="btn btn-outline-secondary" id="refreshStockBatches">
+                            <i class="fa-solid fa-rotate me-2"></i>
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="batch-stats">
+
+                        <div class="batch-stat-card">
+                            <div class="batch-stat-info">
+                                <span>Total Batches</span>
+                                <h3 id="totalBatches">0</h3>
+                                <small>All registered batches</small>
+                            </div>
+                            <div class="batch-stat-icon blue">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                        </div>
+
+                        <div class="batch-stat-card">
+                            <div class="batch-stat-info">
+                                <span>Available Batches</span>
+                                <h3 id="availableBatches">0</h3>
+                                <small>Currently available</small>
+                            </div>
+                            <div class="batch-stat-icon green">
+                                <i class="fa-solid fa-box-open"></i>
+                            </div>
+                        </div>
+
+                        <div class="batch-stat-card">
+                            <div class="batch-stat-info">
+                                <span>Expiring Soon</span>
+                                <h3 id="expiringBatches">0</h3>
+                                <small>Within next 30 days</small>
+                            </div>
+                            <div class="batch-stat-icon orange">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                        </div>
+
+                        <div class="batch-stat-card">
+                            <div class="batch-stat-info">
+                                <span>Expired Batches</span>
+                                <h3 id="expiredBatches">0</h3>
+                                <small>Past expiry date</small>
+                            </div>
+                            <div class="batch-stat-icon red">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="batch-table-card">
+
+                        <div class="batch-card-header">
+                            <div>
+                                <h5>Medicine Batch Inventory</h5>
+                                <p>View and manage batch-level inventory information</p>
+                            </div>
+                        </div>
+
+                        <div class="batch-filters">
+
+                            <div class="batch-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input
+                                    type="text"
+                                    id="batchSearch"
+                                    placeholder="Search batch number..."
+                                >
+                            </div>
+
+                            <select id="branchFilter" class="form-select">
+                                <option value="">All Branches</option>
+                            </select>
+
+                            <select id="medicineFilter" class="form-select">
+                                <option value="">All Medicines</option>
+                            </select>
+
+                            <select id="supplierFilter" class="form-select">
+                                <option value="">All Suppliers</option>
+                            </select>
+
+                            <select id="batchStatusFilter" class="form-select">
+                                <option value="">All Statuses</option>
+                                <option value="available">Available</option>
+                                <option value="expired">Expired</option>
+                                <option value="depleted">Depleted</option>
+                                <option value="blocked">Blocked</option>
+                            </select>
+
+                            <select id="expiryStatusFilter" class="form-select">
+                                <option value="">All Expiry Dates</option>
+                                <option value="expired">Expired</option>
+                                <option value="expiring_soon">Expiring Soon</option>
+                                <option value="not_expired">Not Expired</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table batch-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>BATCH NUMBER</th>
+                                        <th>MEDICINE</th>
+                                        <th>BRANCH</th>
+                                        <th>SUPPLIER</th>
+                                        <th>EXPIRY DATE</th>
+                                        <th>RECEIVED QTY</th>
+                                        <th>AVAILABLE QTY</th>
+                                        <th>STATUS</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="stockBatchesTableBody">
+                                    <tr>
+                                        <td colspan="9" class="text-center py-5">
+                                            <i class="fa-solid fa-spinner fa-spin me-2"></i>
+                                            Loading stock batches...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="batch-table-footer">
+                            <span id="batchCount">0 batches shown</span>
+                            <div class="batch-pagination" id="batchPagination"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+            <div id="footerContainer"></div>
+
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="batchDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content batch-modal">
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title">Batch Details</h5>
+                        <p class="mb-0">Complete medicine batch information</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body" id="batchDetailsContent">
+                    <div class="text-center py-5">
+                        <i class="fa-solid fa-spinner fa-spin me-2"></i>
+                        Loading batch details...
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/stock-batches.js"></script>
+
+</body>
+</html>
